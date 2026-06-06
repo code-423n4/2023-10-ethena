@@ -399,6 +399,7 @@ contract EthenaMinting is IEthenaMinting, SingleAdminAccessControl, ReentrancyGu
 
   /// @notice transfer supported asset to beneficiary address
   function _transferToBeneficiary(address beneficiary, address asset, uint256 amount) internal {
+    if (beneficiary == address(0)) revert InvalidZeroAddress();
     if (asset == NATIVE_TOKEN) {
       if (address(this).balance < amount) revert InvalidAmount();
       (bool success,) = (beneficiary).call{value: amount}("");
