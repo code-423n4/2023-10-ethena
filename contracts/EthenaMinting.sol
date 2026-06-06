@@ -60,7 +60,7 @@ contract EthenaMinting is IEthenaMinting, SingleAdminAccessControl, ReentrancyGu
   /* --------------- STATE VARIABLES --------------- */
 
   /// @notice usde stablecoin
-  IUSDe public usde;
+  IUSDe public immutable usde;
 
   /// @notice Supported assets
   EnumerableSet.AddressSet internal _supportedAssets;
