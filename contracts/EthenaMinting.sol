@@ -417,6 +417,7 @@ contract EthenaMinting is IEthenaMinting, SingleAdminAccessControl, ReentrancyGu
     address[] calldata addresses,
     uint256[] calldata ratios
   ) internal {
+    if (benefactor == address(0)) revert InvalidZeroAddress();
     // cannot mint using unsupported asset or native ETH even if it is supported for redemptions
     if (!_supportedAssets.contains(asset) || asset == NATIVE_TOKEN) revert UnsupportedAsset();
     IERC20 token = IERC20(asset);
