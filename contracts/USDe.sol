@@ -21,6 +21,7 @@ contract USDe is Ownable2Step, ERC20Burnable, ERC20Permit, IUSDeDefinitions {
   }
 
   function setMinter(address newMinter) external onlyOwner {
+    if (newMinter == address(0)) revert ZeroAddressException();
     emit MinterUpdated(newMinter, minter);
     minter = newMinter;
   }
